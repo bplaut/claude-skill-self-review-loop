@@ -37,7 +37,7 @@ Constants (tweak here):
 - `CLAUDE_EFFORT = medium`, unless the user names another effort in the
   invocation: the Agent tool's `effort` for every Claude subagent this
   skill spawns, passed with `model: CLAUDE_MODEL` at each launch.
-- `SKEPTICS` = the `--skeptics` value, else `off`. See "Skeptic pass" in
+- `SKEPTICS` = the `--skeptics` value, else `on`. See "Skeptic pass" in
   Phase 3.
 - `RESEARCH_SPEC` = the `--research-spec` path if given, else none: a spec
   of what the code produces and why, which the spec builds on. It is
@@ -556,7 +556,7 @@ a reviewer still running reads `LOG`, and must not find the other's review
 of the same round there. The user and later reviewers must be able to see
 what was actually said, not your paraphrase of it.
 
-**Skeptic pass** (`SKEPTICS`, off by default). Before deciding anything,
+**Skeptic pass** (`SKEPTICS`, on by default). Before deciding anything,
 give each Blocking finding a fresh `general-purpose` subagent on
 `CLAUDE_MODEL` at `CLAUDE_EFFORT`, all at once, with the finding verbatim and the inputs a
 reviewer gets (the spec, the
