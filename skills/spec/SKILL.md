@@ -71,18 +71,16 @@ procedural detail.
    spec builds goes to the user when it arises. You never settle it, not
    even provisionally.
 4. **The spec stays lean, measured in the user's time.** It describes the
-   design as it is, at the level it is written. What people read in full
-   (a research spec, the top of an engineering spec) costs the user every
-   line: weigh each addition against the time to read and approve it.
-   Detail written for the implementer costs them little. Where the
-   project's rules don't say which part is which, treat the spec as read
-   in full. Scope is a separate cost from length: each mechanism a spec
-   adds (a task, judge, rule, flag, test or output) costs the user a PR
-   review wherever it is written. A serious gap is worth filling; detail
-   an implementer would get right anyway is not. The smallest fix wins:
-   correct, tighten or delete before adding. Discussion, analyses of
-   existing data and the review history live in `LOG` or chat, never in
-   the spec.
+   design as it is, at the level it is written. Every line people read in
+   full (a research spec, the top of an engineering spec; the whole spec
+   where the project's rules don't say which part is which) costs the
+   user reading and approval time; detail written for the implementer
+   costs little. Scope is a separate cost: each mechanism a spec adds (a
+   task, judge, rule, flag, test or output) costs the user a PR review
+   wherever it is written. A serious gap is worth filling even when it
+   lengthens the spec. The smallest fix wins: correct, tighten or delete
+   before adding. Discussion, analyses of existing data and the review
+   history live in `LOG` or chat, never in the spec.
 5. **At exit the spec stands alone.** Every ruling and settled point the
    implementer needs is in the spec, because the implementer never reads
    this loop's log.
@@ -325,11 +323,8 @@ finding the same defect is strong evidence it is real.
   3. You agree it makes the spec better at its own goal, and your reason
      says so in your own words.
   4. The fix is worth the user time it costs (item 4 of "What matters
-     most"). Reject detail that a careful implementer or the PR's reviewer
-     would get right anyway, or leave that choice to the implementer in a
-     clause: a rule for a case they would handle sensibly, a test they
-     would write anyway, or a pre-committed reading rule or statistical
-     test for a result the user will look at directly.
+     most"): detail a careful implementer or the PR's reviewer would get
+     right anyway is rejected, or left to the implementer in a clause.
 - **The fix is judged on its own.** "Accept the finding, write your own
   fix" is normal: a smaller fix, an existing mechanism, a caveat instead of
   machinery. Never accept a fix that adds a check, guard or option whose
@@ -375,10 +370,8 @@ Then revise the spec:
   stay in `LOG`.
 - Then cut. In text people read in full: what the accepted fixes made
   redundant, and precision the goal does not need. In text for the
-  implementer: rules, cases and tests the implementer can decide. A round
-  that fills a serious gap may still leave the spec longer. A cut that
-  changes a decision, the scope or text the user wrote is escalated like
-  any other.
+  implementer: rules, cases and tests the implementer can decide. A cut is
+  escalated wherever a fix would be ("Escalation").
 - Run the checks the project names for documents of this kind, and fix
   what they report.
 - Append the `revised` line. In the round report, give the length of the
@@ -387,7 +380,7 @@ Then revise the spec:
 
 **Round report.** After each round, tell the user in a few lines, so they
 can follow without the log: each role's verdict; the counts accepted,
-rejected, escalated and deferred; what changed in the spec and its length;
+rejected, escalated and deferred; what changed in the spec;
 the round's `[defer]`, `- for the user:`, `- deviation:` and `- reading:`
 lines; and, in auto mode, each research or scope question parked this
 round, in full as "How to ask" describes, and each provisional rejection

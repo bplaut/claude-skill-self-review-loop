@@ -109,9 +109,9 @@ why it is major and why no category fits.
 - Re-arguing a settled point without the argument the brief asks for.
 - Exact values the spec marks provisional, unless the value breaks
   something.
-- Precision the goal does not need: a pre-committed test or reading rule
-  for each outcome, an exhaustive case table, or a rule for a case a
-  careful implementer would handle sensibly.
+- Asking for precision the goal does not need: a pre-committed
+  statistical test or reading rule for each outcome, or an exhaustive
+  case table.
 - Detail below the spec's level: names, layout, formats or style that
   change no data and no behaviour and that an implementer can choose.
 - The wording of text the owner wrote and keeps as their own, such as a

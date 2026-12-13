@@ -587,8 +587,9 @@ Rules:
 - **The acceptance test.** Accept a finding only if all of these hold:
   1. For the three main categories, you verified it by that category's method
      (the file's last section): reproduced the trigger, wrote the simplification
-     out and compared, or checked the quoted doc against the code. If the
-     finding does not belong to these categories, use your best judgment.
+     out and compared, or checked the quoted doc against the code or the
+     output it reports. If the finding does not belong to these categories,
+     use your best judgment.
   2. Its justification is not a future edit someone might make — that fails
      however plausible the reason attached; reject it, saying so.
   3. You agree it is an improvement. The reviewer has fresh eyes, not
