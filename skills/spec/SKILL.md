@@ -70,10 +70,19 @@ procedural detail.
    what a reported number means, which records it rests on, or what the
    spec builds goes to the user when it arises. You never settle it, not
    even provisionally.
-4. **The spec stays a lean implementation guide.** It describes the design
-   as it is, at the level it is written. The smallest fix wins: correct,
-   tighten or delete before adding. Discussion, analyses of existing data
-   and the review history live in `LOG` or chat, never in the spec.
+4. **The spec stays lean, measured in the user's time.** It describes the
+   design as it is, at the level it is written. What people read in full
+   (a research spec, the top of an engineering spec) costs the user every
+   line: weigh each addition against the time to read and approve it.
+   Detail written for the implementer costs them little. Where the
+   project's rules don't say which part is which, treat the spec as read
+   in full. Scope is a separate cost from length: each mechanism a spec
+   adds (a task, judge, rule, flag, test or output) costs the user a PR
+   review wherever it is written. A serious gap is worth filling; detail
+   an implementer would get right anyway is not. The smallest fix wins:
+   correct, tighten or delete before adding. Discussion, analyses of
+   existing data and the review history live in `LOG` or chat, never in
+   the spec.
 5. **At exit the spec stands alone.** Every ruling and settled point the
    implementer needs is in the spec, because the implementer never reads
    this loop's log.
@@ -301,7 +310,7 @@ verdict included, and append the decisions **before** editing the spec. A
 finding several reviewers raised gets one entry naming each; two roles
 finding the same defect is strong evidence it is real.
 
-- **The acceptance test.** Accept only when all three hold:
+- **The acceptance test.** Accept only when all four hold:
   1. You verified it by its category's method (the bar's "Verification,
      per category"). A claim you cannot check is checked another way (the
      code or source instead of an unreachable page), not rejected for
@@ -311,6 +320,12 @@ finding the same defect is strong evidence it is real.
      project.
   3. You agree it makes the spec better at its own goal, and your reason
      says so in your own words.
+  4. The fix is worth the user time it costs (item 4 of "What matters
+     most"). Reject detail that a careful implementer or the PR's reviewer
+     would get right anyway, or leave that choice to the implementer in a
+     clause: a rule for a case they would handle sensibly, a test they
+     would write anyway, or a pre-committed reading rule or statistical
+     test for a result the user will look at directly.
 - **The fix is judged on its own.** "Accept the finding, write your own
   fix" is normal: a smaller fix, an existing mechanism, a caveat instead of
   machinery. Never accept a fix that adds a check, guard or option whose
@@ -354,11 +369,17 @@ Then revise the spec:
   line numbers. Data facts that may change are described qualitatively or
   dated with a command in the repository; counts from a reviewer's script
   stay in `LOG`.
+- Then cut. In text people read in full: what the accepted fixes made
+  redundant, and precision the goal does not need. In text for the
+  implementer: rules, cases and tests the implementer can decide. A round
+  that fills a serious gap may still leave the spec longer. A cut that
+  changes a decision, the scope or text the user wrote is escalated like
+  any other.
 - Run the checks the project names for documents of this kind, and fix
   what they report.
-- Append the `revised` line. If the spec grew by more than about a quarter,
-  or most accepted findings sat below its level, say so in the round
-  report.
+- Append the `revised` line. In the round report, give the length of the
+  part people read before and after, and each mechanism the round added;
+  when either grew, say in a line what each addition buys.
 
 **Round report.** After each round, tell the user in a few lines, so they
 can follow without the log: each role's verdict; the counts accepted,

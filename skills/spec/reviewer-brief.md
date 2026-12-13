@@ -109,7 +109,8 @@ spec.
 Review at the level the spec is written: a gap that would make the
 implementation or a reported number come out wrong is a finding; a detail
 a careful implementer can settle alone is not. Read data only to verify a
-specific claim or show a specific hole.
+specific claim or show a specific hole. The owner approves this spec by
+reading it: prefer fixes that delete or loosen.
 
 ### RESEARCH role
 
