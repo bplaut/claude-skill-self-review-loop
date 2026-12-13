@@ -197,6 +197,10 @@ If a check fails, stop and tell the user which one and why.
    If a choice between options rests on a cost, rate or yield nobody has
    measured, compute or probe it before round 1 and put the result in the
    spec; a draft you wrote yourself with open questions counts as open.
+   If the spec introduces wording a model will read (a question, a prompt
+   or a judge template), try two to four candidate wordings on about a
+   dozen existing episodes with a throwaway script before round 1, and
+   show the user the replies.
    Log the plan with its reason; the user may override it.
 7. **Ask.** Put the gaps, your readings of terse instructions (in concrete
    terms), the `0.q` questions, step 5's questions, the role plan and, if
