@@ -52,7 +52,9 @@ to hold in mind, less indirection between a call and what it does.
 
 ## 3. Quote documentation or a comment that is objectively false about the code
 
-Explain why it is objectively false, rather than just ambiguous.
+Explain why it is objectively false, rather than just ambiguous. A number
+or quantifier (most, nearly all, none) in a write-up that the output it
+reports does not support counts.
 
 ## 4. Something else (rare)
 
@@ -82,5 +84,6 @@ produce, or one that lasts only until the user's normal workflow clears it.
   it plausible.
 - Simplification: write the alternative out and compare what a maintainer must
   understand and keep in sync. Line count alone decides nothing.
-- False documentation: check the quoted statement against the code. Ambiguous
-  is not false.
+- False documentation: check the quoted statement against the code, or a
+  write-up's number or quantifier against the table its script saved or
+  prints when rerun on data already on disk. Ambiguous is not false.
