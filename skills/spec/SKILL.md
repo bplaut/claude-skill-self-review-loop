@@ -374,13 +374,13 @@ Then revise the spec:
   escalated wherever a fix would be ("Escalation").
 - Run the checks the project names for documents of this kind, and fix
   what they report.
-- Append the `revised` line. In the round report, give the length of the
-  part people read before and after, and each mechanism the round added;
-  when either grew, say in a line what each addition buys.
+- Append the `revised` line.
 
 **Round report.** After each round, tell the user in a few lines, so they
 can follow without the log: each role's verdict; the counts accepted,
-rejected, escalated and deferred; what changed in the spec;
+rejected, escalated and deferred; what changed in the spec, the length of
+the part people read before and after, and each mechanism the round added
+(when either grew, what each addition buys);
 the round's `[defer]`, `- for the user:`, `- deviation:` and `- reading:`
 lines; and, in auto mode, each research or scope question parked this
 round, in full as "How to ask" describes, and each provisional rejection
@@ -545,8 +545,8 @@ decisions they may reverse, each with its alternative and trade-off; every
 accepted change that alters what a reported number means; for
 information, the provisional rejections closed uncontested; the `[defer]`
 and `- for the user:` lines; every base move, and the last base check with
-what it covers; the edits no reviewer saw; the spec's length as given
-and now; `diff <FEEDBACK>/round0-spec.md <spec>` to read the whole change;
+what it covers; the edits no reviewer saw; the length of the part people read, as
+given and now; `diff <FEEDBACK>/round0-spec.md <spec>` to read the whole change;
 and how to implement it when they are ready: `/review-loop:impl <spec>`,
 with `--research-spec <path>` when this run had one, after committing each
 in-repo one as the project lands design documents, run from a commit that
