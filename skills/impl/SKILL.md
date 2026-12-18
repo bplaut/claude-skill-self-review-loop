@@ -346,6 +346,13 @@ on an assumption the user may reverse. In auto mode you cannot ask early:
 log the escalation with a `provisional:` line naming the reading you built,
 and prefer the reading that is cheapest to undo.
 
+Before round 1, where the change produces output from data already on
+disk (rows, a chart, a judge re-read from logs) and needs no hosted model
+call, run the smallest real invocation with its output under `RUN_DIR`,
+read it, and name its path in the log header so reviewers can open it. A
+real run finds what a review of the diff cannot: output that is wrong
+though every test passes.
+
 ## Phase 2 — review
 
 Before running the reviewers:
@@ -364,7 +371,9 @@ A Claude reviewer is spawned with the `Agent` tool:
 each round; the decision log carries forward what needs remembering.
 A Codex reviewer is run as in "Codex reviewer" below. With `both`, start
 the Codex reviewer first (it runs in the background), then spawn the Claude
-reviewer, then wait for Codex. Neither may see the other's message for the
+reviewer, then wait for Codex. When one returns first, start checking its
+findings against the code at once; nothing from the round enters the log
+until both are in. Neither may see the other's message for the
 round, so nothing from the round enters the log until both have returned
 (Phase 3); each reads the other's earlier rounds there like any earlier
 round.
@@ -521,7 +530,14 @@ has no `VERDICT:` line and no `[Blocking]` labels.
      <REPO>/tests/…`), not `uv run` or `make`, which write into the
      repository; a test the sandbox makes fail or skip is neither a pass
      nor a defect, so say so. A command a hook or the sandbox refuses is a
-     result to report, not one to reach another way.";
+     result to report, not one to reach another way. Where the diff adds
+     or changes tests, check that they pin the change: clone `<REPO>` into
+     your scratch (`git clone -q --no-hardlinks <REPO> repo`, which
+     changes nothing in `<REPO>`), restore the files that are not tests to
+     <BASE> there (`git checkout <BASE> -- <paths>`), and run the new or
+     changed tests from the clone's root with the same interpreter, so
+     the clone's code is what they import. Report each one that still
+     passes.";
    - drop the sentence about the ReportFindings tool.
 
    The prompt goes in a file because it contains backticks and
@@ -564,8 +580,8 @@ research spec if any, `git diff <BASE>`, `FINDING_BAR`, and the log's
 header, Context, implementation decisions and rulings), nothing of your
 own view, and the reviewer's constraint against editing or state-changing
 git. It tries to refute the finding against the code and says whether the
-finding is real, whether Blocking is warranted, and whether a smaller fix
-exists. Save its outputs verbatim to `RUN_DIR/skeptics-round-<N>.md` and
+finding is real, whether Blocking is warranted, and whether a smaller fix,
+or a deletion, closes it. Save its outputs verbatim to `RUN_DIR/skeptics-round-<N>.md` and
 put a `skeptic:` line under each finding's triage entry. Its verdict is
 input to your triage, not a ruling: where you disagree with it, say why.
 
@@ -578,6 +594,12 @@ changing any code:
 - [accept|reject|escalate|defer] <file:line> — <finding summary> (<reviewer(s)>)
   reason: <one sentence>
 ```
+
+Once the round's decisions are appended, run
+`python3 <plugin root>/scripts/round_stats.py <LOG>` (the plugin root is
+two directories above this skill's own). It prints the round's counts on
+one line. If it prints a warning, do what the warning says before changing
+any code, and log a `- decision:` line for each accept you reverse.
 
 The parenthesis names the reviewer that raised the finding. With `both`, a
 finding both raised gets one line naming both, so it is decided once.
@@ -733,8 +755,18 @@ What changes is that you do not stop for them:
   (Phase 4's exit conditions) or the cap is reached with the loop wanting to
   continue, check for open escalations. If there are none, exit as usual.
   If there are any, append `outcome: pause — <n> open escalations` to the
-  round, do **not** run the exit steps (no restructure, no PR draft, no
-  freeing the branch), and present every open question in one message: context,
+  round, and do **not** restructure commits or free the branch. Do run
+  the preparation that a ruling cannot waste, on the provisional state:
+  bring the branch up to date with its base as the project's workflow
+  says, run the fast checks and start the full suite, write the PR title
+  and body to a file in `RUN_DIR` marked "pending rulings", and
+  regenerate into scratch any output the project's rules ask to show
+  (charts, tables). Push only to a branch whose PR is already open, only
+  where the project's rules let you push, and only when every open
+  escalation's provisional choice is the built state, so the rulings can
+  be applied with no code change; say so first. A pause never makes a
+  branch's first push or opens a PR. Then present every open question in
+  one message: context,
   options, your recommendation, and what was done provisionally. Add the
   cap question if the cap applies, and every `- for the user:` line logged
   since the last batch, in their own section after the questions. Then end
@@ -810,8 +842,9 @@ On exit:
    another, and why the loop stopped. `LOG` and a scratch spec stay in
    `RUN_DIR`, never committed.
 3. If the project's git workflow calls for a PR, draft it as that workflow
-   says (title and body to a file in `RUN_DIR`, hand the user the push-and-create
-   command). With an in-repo spec, the body also states where the build
+   says: title and body to a file in `RUN_DIR`, then push and open it
+   yourself where the project's rules let you, and otherwise hand the
+   user the push-and-create command. With an in-repo spec, the body also states where the build
    departs from the spec as of `BASE`, since a doc rewritten to describe
    what was built no longer shows what changed: every entry in
    `## Context` that no later ruling reverses (the `- ruling spec:`

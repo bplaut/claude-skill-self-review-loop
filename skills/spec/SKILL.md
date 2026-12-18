@@ -200,12 +200,20 @@ If a check fails, stop and tell the user which one and why.
    dozen existing episodes with a throwaway script before round 1, and
    show the user the replies.
    Log the plan with its reason; the user may override it.
-7. **Ask.** Put the gaps, your readings of terse instructions (in concrete
+7. **Ask.** Open the message with what is new, in about five lines: what
+   the spec builds that does not exist today, one per line (a task, a
+   judge, a module, a settings key, a script); what it reuses; and whether
+   the same goal could be an option on an existing mechanism, with what
+   that would lose. Reviewers polish the framing they are given and rarely
+   question it, so this is the one point where a simpler framing is cheap.
+   Then put the gaps, your readings of terse instructions (in concrete
    terms), the `0.q` questions, step 5's questions, the role plan and, if
-   none was given, the cap to the user in one message ("How to ask"). In
+   none was given, the cap to the user in the same message ("How to
+   ask"). In
    interactive mode, end your turn. In auto mode, end it only while a gap
-   or a step 5 question is open; the `0.q` questions are parked (Auto
-   mode).
+   or a step 5 question is open, or when the list names something new
+   that the user's request did not ask for; the `0.q` questions are
+   parked (Auto mode).
 
 **Resuming.** The spec and the log are your only state. Take the mode,
 cap, reviewers, skeptics, research spec, base and roles from
@@ -302,7 +310,8 @@ give each Blocking finding from a reviewer a fresh subagent on
 finding verbatim, the round's
 brief and the bar, and nothing of your own view. It tries to refute the
 finding against the spec, code and data, and says whether the finding is
-real, whether Blocking is warranted, and whether a smaller fix exists.
+real, whether Blocking is warranted, and whether a smaller fix, or a
+deletion, closes it.
 Append its output verbatim to `FEEDBACK/round<N>-skeptics.md` and add a
 `skeptic:` line to the finding's entry. Its verdict is input, not a
 ruling: where you disagree with it, say why.
@@ -310,7 +319,12 @@ ruling: where you disagree with it, say why.
 Then decide every finding, Non-blocking ones and those under an APPROVED
 verdict included, and append the decisions **before** editing the spec. A
 finding several reviewers raised gets one entry naming each; two roles
-finding the same defect is strong evidence it is real.
+finding the same defect is strong evidence it is real. Once the round's
+decisions are appended, run `python3 <plugin root>/scripts/round_stats.py
+<LOG>` (the plugin root is two directories above this skill's own), and
+after revising run it again with `--before <the round's copy of the spec>
+--after <spec>`. It prints the round's counts on one line. If it prints a
+warning, do what the warning says and log each accept you reverse.
 
 - **The acceptance test.** Accept only when all four hold:
   1. You verified it by its category's method (the bar's "Verification,
@@ -536,13 +550,15 @@ ruling, a user edit or a base move comes after it; a repeat never reuses
 an earlier pass's file, directory or finding ids.
 
 Then append `outcome: repeat | pause | exit — <reason>`. On exit, append
-`## Result` to `LOG` and report the same to the user in plain language:
+`## Result` to `LOG` and report the same to the user in plain language,
+opening with each decision or accepted change that alters what a reported
+number means (which records a rate counts, which rate is primary) and its
+alternative, since those are the ones the user must rule on. Then:
 the absolute paths of the spec and `LOG`; the rounds run against the cap
 and why the loop stopped; per round, the verdicts and the counts accepted,
 rejected, escalated and deferred; each role's last verdict, and any role
 that never ran; every ruling; the open questions left in the spec; your
-decisions they may reverse, each with its alternative and trade-off; every
-accepted change that alters what a reported number means; for
+other decisions they may reverse, each with its alternative and trade-off; for
 information, the provisional rejections closed uncontested; the `[defer]`
 and `- for the user:` lines; every base move, and the last base check with
 what it covers; the edits no reviewer saw; the length of the part people read, as
