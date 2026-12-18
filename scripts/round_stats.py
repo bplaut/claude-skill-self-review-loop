@@ -6,8 +6,8 @@ Usage: round_stats.py LOG [--round N] [--before FILE --after FILE]
 A reviewer's findings are claims, and a round in which the author accepts all
 of them is more often a round the author did not push back on than a round of
 perfect findings. This counts the decision lines the skills write under a
-`## Round N` heading (`- [accept] ...`, `- [reject] ...`) and, given the spec
-before and after the round, its growth in words. It decides nothing: on a
+`## Round N` heading (`- [accept] ...`, `- [reject] ...`) and, given two
+copies of the spec, the growth in words from one to the other. It decides nothing: on a
 warning the author re-reads that round's accepts.
 """
 
@@ -63,7 +63,7 @@ def report(log: pathlib.Path, round_number=None, before=None, after=None):
         line += f"; {was} to {now} words"
         if was and (now - was) / was > GROWTH_LIMIT:
             warnings.append(
-                f"WARNING: the spec grew {100 * (now - was) / was:.0f}% this round. Look for an accept "
+                f"WARNING: the last revision grew the spec {100 * (now - was) / was:.0f}%. Look for an accept "
                 "that a deletion or a smaller fix would close."
             )
     return line, warnings

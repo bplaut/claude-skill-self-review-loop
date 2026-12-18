@@ -258,7 +258,9 @@ made when the run began.
 Then read the log and continue from the first step it does not record as
 done.
 
-The log is **append-only** and has a fixed shape. Nothing parses it; a
+The log is **append-only** and has a fixed shape. Only
+`scripts/round_stats.py` parses it (the round headings and the decision
+lines, so keep those exact); a
 fresh session reads it to find its place, and a predictable shape makes
 that fast. Never insert into the middle of the file. One exception: when a
 later round's accepted fix or a ruling supersedes an entry under
@@ -372,8 +374,7 @@ each round; the decision log carries forward what needs remembering.
 A Codex reviewer is run as in "Codex reviewer" below. With `both`, start
 the Codex reviewer first (it runs in the background), then spawn the Claude
 reviewer, then wait for Codex. When one returns first, start checking its
-findings against the code at once; nothing from the round enters the log
-until both are in. Neither may see the other's message for the
+findings against the code at once. Neither may see the other's message for the
 round, so nothing from the round enters the log until both have returned
 (Phase 3); each reads the other's earlier rounds there like any earlier
 round.
@@ -535,9 +536,10 @@ has no `VERDICT:` line and no `[Blocking]` labels.
      your scratch (`git clone -q --no-hardlinks <REPO> repo`, which
      changes nothing in `<REPO>`), restore the files that are not tests to
      <BASE> there (`git checkout <BASE> -- <paths>`), and run the new or
-     changed tests from the clone's root with the same interpreter, so
-     the clone's code is what they import. Report each one that still
-     passes.";
+     changed tests from the clone's root with the same interpreter.
+     Check first that the package's `__file__` points into the clone;
+     if it does not, say the check could not run. Report each test that
+     still passes.";
    - drop the sentence about the ReportFindings tool.
 
    The prompt goes in a file because it contains backticks and

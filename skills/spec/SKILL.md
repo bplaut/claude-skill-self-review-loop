@@ -88,8 +88,9 @@ procedural detail.
 ## The log
 
 `LOG` is the loop's state and its record. It is **append-only**: never
-insert into the middle; a later line supersedes what it names. Nothing
-parses it; a fresh session reads it to find its place, so keep to this
+insert into the middle; a later line supersedes what it names. Only
+`scripts/round_stats.py` parses it (the round headings and the decision
+lines); a fresh session reads it to find its place, so keep to this
 shape.
 
 ~~~
@@ -321,10 +322,11 @@ verdict included, and append the decisions **before** editing the spec. A
 finding several reviewers raised gets one entry naming each; two roles
 finding the same defect is strong evidence it is real. Once the round's
 decisions are appended, run `python3 <plugin root>/scripts/round_stats.py
-<LOG>` (the plugin root is two directories above this skill's own), and
-after revising run it again with `--before <the round's copy of the spec>
---after <spec>`. It prints the round's counts on one line. If it prints a
-warning, do what the warning says and log each accept you reverse.
+<LOG>` (the plugin root is two directories above this skill's own), from
+round 2 on with `--before <the previous round's copy of the spec> --after
+<this round's copy>`, so it also reports how much the last revision grew
+the spec. It prints one line. If it prints a warning, do what the warning
+says before revising, and log each accept you reverse.
 
 - **The acceptance test.** Accept only when all four hold:
   1. You verified it by its category's method (the bar's "Verification,
