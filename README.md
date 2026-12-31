@@ -238,7 +238,8 @@ The other options are `--rounds N` (default 4), `--auto` and
 The loop ends when every role passes, after a final check of the edits no
 reviewer saw, and leaves a spec that stands alone: everything the
 implementer needs and no trace of the review. It does not start the
-implementation: when you are ready, often in a new session or after
+implementation unless your instructions or the project's tell the session
+to. Otherwise, when you are ready, often in a new session or after
 teammates have read the spec, run `/review-loop:impl` on it (with
 `--research-spec` if it has one), committing in-repo specs first as your
 project lands design docs.
