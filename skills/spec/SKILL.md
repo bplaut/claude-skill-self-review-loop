@@ -12,8 +12,8 @@ implemented, run or committed, and nothing is edited but the spec and files
 under `FEEDBACK` (and a Codex reviewer's temporary files, in
 `RUN_ROOT/.codex-tmp`). The output is the spec itself. Implementing it with
 `/review-loop:impl` is a separate step the user starts when they choose,
-often in a new session or after teammates have read the spec; never start
-it yourself.
+often in a new session or after teammates have read the spec. Start it
+yourself only when the user or the project's instructions tell you to.
 
 Arguments: `$ARGUMENTS` — the spec path, optionally followed by any of
 `--research-spec <path>`, `--rounds N`, `--auto`,

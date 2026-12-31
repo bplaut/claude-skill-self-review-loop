@@ -1,6 +1,6 @@
 ---
 name: impl
-description: Implement a spec file, then loop with fresh independent reviewers (a Claude subagent running /code-review, Codex, or both) until the change is clean, triaging and logging every finding and escalating scope decisions to the user. Use only when the user runs /review-loop:impl <path-to-spec-file>.
+description: Implement a spec file, then loop with fresh independent reviewers (a Claude subagent running /code-review, Codex, or both) until the change is clean, triaging and logging every finding and escalating scope decisions to the user. Use only when the user runs /review-loop:impl <path-to-spec-file>, or when the user's or the project's instructions tell you to start it yourself.
 argument-hint: <path-to-spec-file> [--research-spec <path>] [--rounds N] [--auto] [--reviewer claude|codex|both] [--skeptics on|off]
 ---
 
